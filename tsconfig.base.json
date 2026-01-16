@@ -29,9 +29,16 @@
             "product-app/Routes": [
                 "apps/product-app/src/app/remote-entry/entry.routes.ts"
             ],
+            "profile/Routes": ["apps/profile/src/app/remote-entry/entry.routes.ts"],
             "shared-ui": ["libs/shared/ui/src/index.ts"],
             "shared/SharedButtonComponent": [
                 "apps/shared/src/app/components/button.component.ts"
+            ],
+            "shared/HeaderComponent": [
+                "apps/shared/src/app/components/header.component.ts"
+            ],
+            "shared/FooterComponent": [
+                "apps/shared/src/app/components/footer.component.ts"
             ],
             "styles": ["libs/shared/styles/src/index.ts"]
         }

@@ -1,0 +1,102 @@
+<div class="profile-container" *ngIf="!loading && profile">
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="header-content">
+      <img [src]="profile.avatar" [alt]="profile.firstName" class="avatar">
+      <div class="header-info">
+        <h1>{{ profile.firstName }} {{ profile.lastName }}</h1>
+        <p class="member-since">Member since {{ formatDate(profile.memberSince) }}</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-value">{{ profile.totalOrders }}</span>
+            <span class="stat-label">Total Orders</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">{{ formatCurrency(profile.totalSpent) }}</span>
+            <span class="stat-label">Total Spent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-content">
+    <!-- Personal Information -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Personal Information</h2>
+        <button class="btn-edit">Edit</button>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Email</label>
+          <span>{{ profile.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Phone</label>
+          <span>{{ profile.phone }}</span>
+        </div>
+        <div class="info-item">
+          <label>Address</label>
+          <span>{{ profile.address.street }}</span>
+        </div>
+        <div class="info-item">
+          <label>City</label>
+          <span>{{ profile.address.city }}</span>
+        </div>
+        <div class="info-item">
+          <label>Country</label>
+          <span>{{ profile.address.country }}</span>
+        </div>
+        <div class="info-item">
+          <label>Zip Code</label>
+          <span>{{ profile.address.zipCode }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order History -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Order History</h2>
+      </div>
+      <div class="order-table-wrapper">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of profile.orderHistory">
+              <td class="order-id">{{ order.id }}</td>
+              <td>{{ formatDate(order.date) }}</td>
+              <td>{{ order.items }} items</td>
+              <td class="order-total">{{ formatCurrency(order.total) }}</td>
+              <td>
+                <span [class]="'status-badge ' + getStatusClass(order.status)">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>
+                <button class="btn-view">View Details</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <div class="loading-spinner"></div>
+  <p>Loading profile...</p>
+</div>
